@@ -1,0 +1,13 @@
+{
+  "name": "jones-bim-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "sh build.sh"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "posthog-js": "^1.467.13",
+    "three": "^0.188.0"
+  }
+}

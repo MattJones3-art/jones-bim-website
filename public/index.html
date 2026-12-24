@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jones BIM Solutions</title>
+<meta name="claude:search" content="Website for a construction planning firm. A live 3D jobsite builds itself as the visitor scrolls, from excavation to finished building, then the page covers services, sample deliverables, process, questions and a quote form.">
+<meta name="description" content="4D construction sequencing, site logistics planning and BIM coordination for general contractors nationwide. Fixed-fee proposal within 48 hours of seeing your files.">
+<link rel="canonical" href="https://jonesbimsolutions.build/">
+<meta property="og:title" content="Jones BIM Solutions | See the job built before it's built">
+<meta property="og:description" content="4D sequencing, site logistics and BIM coordination for general contractors, delivered remotely nationwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonesbimsolutions.build/">
+<meta property="og:image" content="https://jonesbimsolutions.build/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2027">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Jones BIM Solutions","url":"https://jonesbimsolutions.build/","email":"jonesbimsol@gmail.com","areaServed":"US","address":{"@type":"PostalAddress","addressRegion":"LA","addressCountry":"US"},"description":"4D construction sequencing, site logistics planning and BIM coordination for general contractors."}</script>
+</head>
+<body>
+<a class="skip" href="#deliverables">Skip to services</a>
+<nav class="top" aria-label="Main">
+  <a class="brand" href="#top"><img src="img/mark-white.png" alt="" width="37" height="35"><span><b>Jones</b> BIM Solutions</span></a>
+  <div class="links"><a href="#deliverables">What you get</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#faq">Questions</a></div>
+  <a class="btn" href="#quote" data-cta="nav">Get a quote</a>
+</nav>
+
+<main>
+<div class="story" id="top">
+  <div class="stage" id="stage">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-tall.jpg"><img class="poster" id="poster" src="img/poster.jpg" alt="A five-story steel building going up on a city jobsite, with a yellow tower crane, boom lifts, trailers and crews" fetchpriority="high"></picture>
+    <canvas id="site" aria-hidden="true"></canvas>
+    <div class="tags" id="tags" aria-hidden="true">
+      <span data-p="gateIn" data-g="log">Gate 1, trucks in</span><span data-p="gateOut" data-g="log">Gate 2, trucks out</span><span data-p="lay" data-g="log">Steel laydown</span><span data-p="office" data-g="log">Field offices</span><span data-p="radius" data-g="log" class="y">Crane radius 151 ft</span><span data-p="walk" data-g="log" class="r">Conflict: swing over public walk</span>
+      <span data-p="c1" data-g="mep" class="r"><b>Clash 1</b> duct through girder</span><span data-p="c2" data-g="mep" class="r"><b>Clash 2</b> hot water through duct</span><span data-p="c3" data-g="mep" class="r"><b>Clash 3</b> chilled water through duct</span>
+    </div>
+    <div class="hud" id="hud">
+      <div class="date"><b id="hDate">May 28, 2027</b><span id="hDay">Day 88 of 182</span></div>
+      <div class="gantt" id="gantt" aria-hidden="true"></div>
+      <button class="btn dark" id="take" type="button">Take the controls</button>
+    </div>
+  </div>
+
+  <header class="ch hero"><div class="in"><div class="copy">
+    <h1>See the job built before it's built.</h1>
+    <p>We plan your sequence, site logistics and trade coordination in a 3D model, so crane picks, deliveries and clashes get solved on screen instead of in the field.</p>
+    <p class="act"><a class="btn" href="#quote" data-cta="hero">Get a fixed-fee quote</a><a class="btn line" href="#day-one" data-cta="hero-scroll">Watch it get built</a></p>
+  </div></div></header>
+
+  <section class="ch" id="day-one" data-name="Day one"><div class="in"><div class="copy card">
+    <h2>Rewind to day one</h2>
+    <p>Send us the drawings and the schedule. We tie every footing, column and wall in the model to an activity, so any date on the calendar shows you what the site looks like that morning.</p>
+    <p class="fine">P6, Microsoft Project or Excel. Revit, IFC, CAD or PDF.</p>
+  </div></div></section>
+
+  <section class="ch" data-name="Logistics"><div class="in"><div class="copy card">
+    <h2>Find the conflicts from above</h2>
+    <p>Gates, haul routes, laydown, trailers and crane reach, all on one plan that moves with the schedule. On this sample job the crane can swing a load over the public sidewalk. You want to know that before the crane shows up.</p>
+    <p class="fine">You get this as printed sheets too, one for each phase.</p>
+  </div></div></section>
+
+  <section class="ch" data-name="4D sequence"><div class="in"><div class="copy card">
+    <h2>Play the schedule like a movie</h2>
+    <p>Green is today's work. Watch steel chase the core, deck chase the steel and glass chase the deck. When two crews land in the same bay in the same week, you can see it.</p>
+    <p class="fine">Useful in an owner meeting, a trade kickoff or a bid interview.</p>
+  </div></div></section>
+
+  <section class="ch" data-name="Coordination"><div class="in"><div class="copy card">
+    <h2>Fix the ceiling while it's still a drawing</h2>
+    <p>Same building, fourth floor. The duct runs through a girder, and two pipes run through the duct. Keep scrolling: drop the duct 16 inches and all three clashes close.</p>
+    <p class="tally" id="tally"><b>3</b> open <i></i> <b>0</b> resolved</p>
+  </div></div></section>
+
+  <section class="ch last" data-name="Turnover"><div class="in"><div class="copy">
+    <h2 class="big">Now do it with your job.</h2>
+    <p>You just watched six months of construction in a few seconds. We can do the same with your drawings and your schedule.</p>
+    <p class="act"><a class="btn" href="#quote" data-cta="turnover">Get a fixed-fee quote</a><button class="btn line" type="button" id="take2">Take the controls</button></p>
+  </div></div></section>
+</div>
+
+<section class="band" id="deliverables" data-name="What you get">
+  <div class="wrap">
+    <h2>What lands in your inbox</h2>
+    <p class="lead">Files your team can open without buying software. Try the sample: it's the same kind of file a client gets from us.</p>
+    <div class="deliv">
+      <a class="shot main" href="demo/harbor-point.html" target="_blank" rel="noopener" data-cta="sample-3d-viewer">
+        <img src="img/viewer.jpg" alt="Sample 3D viewer showing a building under construction with a crane, trucks and a timeline" loading="lazy" width="1400" height="875">
+        <span class="cap"><b>Interactive 3D model</b><span>Opens in a web browser. Scrub the schedule, orbit the site, click anything.</span><em>Open the live sample</em></span>
+      </a>
+      <a class="shot" href="demo/harbor-point-logistics-plan.pdf" target="_blank" rel="noopener" data-cta="sample-logistics-pdf">
+        <img src="img/sheet.jpg" alt="Sample 11 by 17 site logistics sheet with numbered equipment and a key" loading="lazy" width="1100" height="712">
+        <span class="cap"><b>Site logistics sheets</b><span>11x17, one per phase, ready for the trailer wall.</span><em>Open the sample PDF</em></span>
+      </a>
+      <div class="log">
+        <h3>Conflict list</h3>
+        <ul>
+          <li><b>Crane swing over public walk</b><span>Set swing limits or shift the base 20 ft north</span></li>
+          <li><b>Duct through W24 girder, level 4</b><span>Drop duct 16 in, hold ceiling height</span></li>
+          <li><b>Steel and glass deliveries, same dock, same week</b><span>Move glass to the north side</span></li>
+        </ul>
+        <p>Each one with a date, a location and a proposed fix. You also get the 4D video.</p>
+      </div>
+    </div>
+    <p class="fine">Samples are from a fictional project we built for demonstration.</p>
+  </div>
+</section>
+
+<section class="band dark" id="services" data-name="Services">
+  <div class="wrap">
+    <div class="pilot">
+      <div><h2>Start with a 4D logistics pilot</h2>
+      <p>Pick the phase that worries you most. We plan it in 4D before it's built in the field.</p>
+      <a class="btn ink" href="#quote" data-svc="4D logistics pilot" data-cta="pilot">Quote a pilot</a></div>
+      <dl><div><dt>One phase</dt><dd>of your job, on your schedule</dd></div><div><dt>About 2 weeks</dt><dd>from drawings in hand to delivery</dd></div><div><dt>2 rounds</dt><dd>of revisions included</dd></div><div><dt>Fixed fee</dt><dd>agreed before we start</dd></div></dl>
+    </div>
+    <h3 class="more">What else we do</h3>
+    <div class="rows">
+      <article><h4>BIM coordination</h4><p>We combine the architectural, structural and MEP models, run clash detection and constructability reviews, and keep the issue log moving until it's closed. You get grouped, prioritized issues instead of 4,000 raw hits.</p><a href="#quote" data-svc="BIM coordination" data-cta="coordination">Ask about coordination</a></article>
+      <article><h4>BIM execution plans</h4><p>Your spec calls for a BIM Execution Plan and nobody on the team has written one. We write it for your project, from the owner's requirements, ready to submit.</p><a href="#quote" data-svc="BIM execution plan" data-cta="bep">Ask about a BEP</a></article>
+      <article><h4>Field layout verification</h4><p>We check layout points and as-built packages against the coordinates provided: anchor bolts, stub-ups, sleeves and utilities. It's a second set of eyes before the pour.</p><a href="#quote" data-svc="Layout verification" data-cta="layout">Ask about layout checks</a></article>
+      <article><h4>2D to 3D models and renders</h4><p>We turn a 2D CAD set into a clean Revit model, then into realistic exterior and interior views for owners, lenders and sales.</p><a href="#quote" data-svc="3D model and renders" data-cta="modeling">Ask about modeling</a></article>
+    </div>
+    <p class="tools">We work in Revit, Navisworks, Autodesk Construction Cloud, Civil 3D, Revizto, Bluebeam and Cadence, the 4D tool we built ourselves.</p>
+  </div>
+</section>
+
+<section class="band field" data-name="Field experience">
+  <div class="wrap two">
+    <img src="img/hardhat.jpg" alt="Jones BIM Solutions hard hat resting on drawings and a submittal log" loading="lazy" width="560" height="560">
+    <div>
+      <h2>We've stood on the slab</h2>
+      <p class="lead">We've run the total station and the layout robot, and we've sat in the coordination meetings on site. So the model answers the questions a superintendent actually asks.</p>
+      <dl class="figs"><div><dt>$60M+</dt><dd>hangar, foundation and anchor-bolt layout in the field</dd></div><div><dt>$30M+</dt><dd>lab, MEP and fire protection coordination on site</dd></div></dl>
+      <p>You get one point of contact, fixed fees agreed up front, and files your team can use Monday morning.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band pale" id="process" data-name="How it works">
+  <div class="wrap">
+    <h2>From drawings to delivery</h2>
+    <ol class="steps">
+      <li><b>Day 0</b><h3>Send what you have</h3><p>Drawings, models, schedule, site plan. A shared link is fine.</p></li>
+      <li><b>Next</b><h3>15-minute scope call</h3><p>We confirm what you need, in what format, and by when.</p></li>
+      <li><b>Within 48 hours</b><h3>Fixed-fee proposal</h3><p>Scope, deliverables, turnaround and price on one page.</p></li>
+      <li><b>About 2 weeks</b><h3>Review and refine</h3><p>First draft, two rounds of revisions, final files in your formats.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="faq" data-name="Questions">
+  <div class="wrap two faq">
+    <h2>Questions contractors ask first</h2>
+    <div>
+      <details open><summary>Do you work outside Louisiana?</summary><p>Yes. Everything is delivered remotely through shared models and platforms like Autodesk Construction Cloud, so we work with contractors in any state.</p></details>
+      <details><summary>What files do you need to get started?</summary><p>Whatever you have: Revit or IFC models, 2D CAD or PDF drawings, a P6, Microsoft Project or Excel schedule, a site plan. If the design team only has 2D, we model it.</p></details>
+      <details><summary>What's included in a 4D logistics pilot?</summary><p>One construction phase sequenced against your schedule, a site logistics plan for that phase, a 4D video, an interactive model and a conflict list, with two rounds of revisions, in about two weeks.</p></details>
+      <details><summary>Do you produce shop drawings or make design decisions?</summary><p>No. We deliver coordinated models, clash reports and issue logs so the design team and trades can fix their drawings. Design decisions, crane picks and engineering stay with your licensed professionals.</p></details>
+      <details><summary>Can you write our BIM execution plan?</summary><p>Yes. We write project-specific plans for general contractors on public, federal, education and healthcare work. We start from the owner's requirements, and if you want help carrying it out, we can run the coordination it describes.</p></details>
+      <details><summary>How is pricing set?</summary><p>Fixed fees wherever the scope is clear, with hourly rates for open-ended support. Half up front, half on delivery, net 15.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark quote" id="quote" data-name="Quote form">
+  <div class="wrap two">
+    <div>
+      <h2>Tell us about the job</h2>
+      <p class="lead">It takes about a minute. You'll hear back within one business day, with a fixed-fee proposal within 48 hours of us seeing your files.</p>
+      <p>Prefer email?<br><a class="mail" href="mailto:jonesbimsol@gmail.com" data-cta="email">jonesbimsol@gmail.com</a></p>
+    </div>
+    <form id="qf" novalidate>
+      <fieldset><legend>What do you need?</legend><div class="chips" id="svcs"></div></fieldset>
+      <div class="r2"><label>Name<input id="nm" name="name" autocomplete="name" required></label><label>Company<input id="co" name="company" autocomplete="organization" required></label></div>
+      <div class="r2"><label>Email<input id="em" name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label></div>
+      <div class="r2"><label>Project type<select id="pt" name="type"><option>Commercial</option><option>Industrial or data center</option><option>Healthcare or lab</option><option>Education</option><option>Multifamily</option><option>Custom residential</option><option>Other</option></select></label><label>When do you need it?<select id="st" name="timing"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 to 2 months</option><option>Just pricing for a bid</option></select></label></div>
+      <label>Tell us about the project (optional)<textarea id="ms" name="message" rows="4" placeholder="Size, location, start date, a link to the drawings, what's keeping you up at night"></textarea></label>
+      <input class="hp" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="send" type="submit">Request my quote</button>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"><h3 id="dh"></h3><p id="dp"></p><pre id="dt" hidden></pre><p id="da" hidden><a class="btn" id="dm" href="#">Open in email</a><button class="btn line" type="button" id="dc">Copy the details</button></p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><img src="img/logo-white.png" alt="Jones BIM Solutions" width="110" height="107" loading="lazy">
+  <p>4D sequencing, site logistics and BIM coordination for general contractors. Remote, nationwide, based in Louisiana.<br>The jobsite on this page is a fictional sample project.</p>
+  <p><a href="mailto:jonesbimsol@gmail.com" data-cta="email-footer">jonesbimsol@gmail.com</a><br><a href="privacy.html">Privacy</a><br>&copy; 2026 Jones BIM Solutions</p></div>
+</footer>
+
+<div class="ctl" id="ctl" role="dialog" aria-label="Jobsite controls" hidden>
+  <div class="ctop"><p>Drag to look around. Pinch or scroll to zoom.</p><button class="btn dark" type="button" id="cX">Close</button></div>
+  <div class="cbar">
+    <button class="btn" type="button" id="cPlay">Play</button>
+    <label class="g"><span id="cDate"></span><input type="range" id="cDay" min="0" max="182" step="0.1"></label>
+    <label class="g sun"><span id="cSunT">Time of day</span><input type="range" id="cSun" min="0" max="100"></label>
+    <label class="ck"><input type="checkbox" id="cLog"> Logistics</label>
+  </div>
+</div>
+<script src="config.js"></script>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>
