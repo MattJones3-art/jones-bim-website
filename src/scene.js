@@ -12,33 +12,19 @@ const steelDay = (k) => 42 + k * 12, glassDay = (k) => 70 + k * 13;
 const CRANE = [27, 35], CRH = 40, JIB = 46;
 
 // scroll timeline: t is chapter + progress through it
-const KEYS = [
-  { t: 0, day: 88, cam: [96, 15, 73], tgt: [27, 14.5, 12], fov: 34, az: 10, el: 21, log: 0, fix: 0 },
-  { t: 0.4, day: 96, cam: [90, 17, 76], tgt: [27, 14, 12], fov: 34, az: 14, el: 23, log: 0, fix: 0 },
-  { t: 1, day: 3, cam: [74, 24, 62], tgt: [26, 0, 14], fov: 36, az: 32, el: 34, log: 0, fix: 0 },
-  { t: 1.45, day: 27, cam: [60, 21, 60], tgt: [26, 0, 14], fov: 36, az: 42, el: 40, log: 0, fix: 0 },
-  { t: 2, day: 58, cam: [28, 150, 92], tgt: [28, 0, 23], fov: 36, az: 60, el: 54, log: 1, fix: 0 },
-  { t: 2.45, day: 62, cam: [34, 142, 98], tgt: [28, 0, 23], fov: 36, az: 66, el: 55, log: 1, fix: 0 },
-  { t: 3, day: 66, cam: [-44, 24, 62], tgt: [26, 13, 13], fov: 38, az: 128, el: 42, log: 0, fix: 0 },
-  { t: 3.5, day: 104, cam: [-38, 36, 66], tgt: [26, 16, 13], fov: 38, az: 134, el: 36, log: 0, fix: 0 },
-  { t: 4, day: 105, cam: [37.2, 14.1, 25.6], tgt: [41.2, 15.85, 18.2], fov: 58, az: 140, el: 30, log: 0, fix: 0 },
-  { t: 4.16, day: 105, cam: [37.2, 14.1, 25.6], tgt: [41.2, 15.85, 18.2], fov: 58, az: 140, el: 30, log: 0, fix: 0 },
-  { t: 4.48, day: 105, cam: [37.6, 14.0, 25.4], tgt: [41.1, 15.7, 18.2], fov: 58, az: 140, el: 30, log: 0, fix: 1 },
-  { t: 5, day: 158, cam: [92, 24, 80], tgt: [27, 9, 13], fov: 36, az: 158, el: 9, log: 0, fix: 1 },
-  { t: 5.5, day: 182, cam: [84, 9, 70], tgt: [26, 9.5, 14], fov: 38, az: 172, el: -2.2, log: 0, fix: 1 },
-];
-const mix3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
-export function sample(t) {
-  let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1].t) i++;
-  const a = KEYS[i], b = KEYS[i + 1], v = clamp((t - a.t) / (b.t - a.t)), u = smooth(v), o = { t };
-  for (const k of ['fov', 'az', 'el', 'log', 'fix']) o[k] = lerp(a[k], b[k], u);
-  o.day = lerp(a.day, b.day, v < 1 && a.day > b.day ? u : v); o.cam = mix3(a.cam, b.cam, u); o.tgt = mix3(a.tgt, b.tgt, u);
-  if (a.t === 3.5) { // slip in through the open west side instead of the slab
-    const w = smooth(v * 1.6), h = smooth((v - 0.25) / 0.75); o.cam = [lerp(a.cam[0], b.cam[0], h), lerp(a.cam[1], b.cam[1], w), lerp(a.cam[2], b.cam[2], h)];
-  }
-  if (a.t === 4.48) { const w = smooth(v * 1.5); o.cam = [lerp(a.cam[0], b.cam[0], w), lerp(a.cam[1], b.cam[1], smooth((v - 0.12) / 0.88)), lerp(a.cam[2], b.cam[2], w)]; }
-  return o;
-}
+// One camera and jobsite state per stop on the tour. a = on arrival, b = where it drifts to while you stay.
+// ends / inside say how a portrait screen should reframe the shot.
+const O = { log: 0, fix: 0, ends: 0, inside: 0 };
+export const POSES = {
+  hero: [{ ...O, day: 88, cam: [96, 15, 73], tgt: [27, 14, 12], fov: 34, az: 10, el: 21, ends: 1 }, { ...O, day: 182, cam: [86, 11, 71], tgt: [26, 10.5, 13.5], fov: 37, az: 172, el: -2, ends: 1, fix: 1 }],
+  logistics: [{ ...O, day: 58, cam: [28, 150, 92], tgt: [28, 0, 23], fov: 36, az: 60, el: 54, log: 1 }, { ...O, day: 62, cam: [34, 142, 98], tgt: [28, 0, 23], fov: 36, az: 66, el: 55, log: 1 }],
+  sequence: [{ ...O, day: 45, cam: [-44, 24, 62], tgt: [26, 12, 13], fov: 38, az: 128, el: 42 }, { ...O, day: 136, cam: [-38, 36, 66], tgt: [26, 13, 13], fov: 38, az: 134, el: 36 }],
+  coordination: [{ ...O, day: 105, cam: [37.2, 14.1, 25.6], tgt: [41.2, 15.85, 18.2], fov: 58, az: 140, el: 30, inside: 1 }, { ...O, day: 105, cam: [37.6, 14.0, 25.4], tgt: [41.1, 15.7, 18.2], fov: 58, az: 140, el: 30, inside: 1 }],
+  plan: [{ ...O, day: 111, cam: [98, 34, 66], tgt: [30, 10, 14], fov: 34, az: 30, el: 38, fix: 1 }, { ...O, day: 111, cam: [90, 36, 76], tgt: [30, 10, 14], fov: 34, az: 30, el: 38, fix: 1 }],
+  layout: [{ ...O, day: 27.8, cam: [-15, 15, 49], tgt: [13, -1.5, 17], fov: 38, az: 150, el: 44 }, { ...O, day: 27.8, cam: [-10, 13, 50], tgt: [13, -1.5, 17], fov: 38, az: 150, el: 44 }],
+  models: [{ ...O, day: 182, cam: [92, 18, 80], tgt: [27, 9, 13], fov: 36, az: 172, el: -2.2, fix: 1, ends: 1 }, { ...O, day: 182, cam: [84, 9, 70], tgt: [26, 9.5, 14], fov: 38, az: 172, el: -2.2, fix: 1, ends: 1 }],
+};
+export function mix(a, b, u) { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => lerp(v, b[k][i], u)) : lerp(a[k], b[k], u); return o; }
 
 export class Jobsite {
   constructor(canvas, { low = false } = {}) {
@@ -50,7 +36,7 @@ export class Jobsite {
     this.C = new THREE.PerspectiveCamera(36, 1, 0.3, 4000);
     this.sched = []; this.anim = [];
     this.lights(); this.ground(); this.city(); this.building(); this.mep(); this.siteItems(); this.crane(); this.vehicles(); this.crew(); this.overlay();
-    this.apply(sample(0), 0);
+    this.apply(POSES.hero[0], 0);
   }
 
   // ---------------------------------------------------------------- light and sky
@@ -362,7 +348,8 @@ export class Jobsite {
     const box = (x, z, w, l, c) => M(new THREE.PlaneGeometry(w, l).rotateX(-Math.PI / 2), mat(c, 0.42), x, 0.55, z, 21); box(64.2, 13, 13, 31, 0x3f9be8); box(6, 45.4, 36, 8, 0xffffff);
     const ar = canvasTex(64, 128, (x) => { x.clearRect(0, 0, 64, 128); x.strokeStyle = '#fff'; x.lineWidth = 13; x.lineJoin = 'round'; x.beginPath(); x.moveTo(10, 88); x.lineTo(32, 44); x.lineTo(54, 88); x.stroke(); }); this.arrows = []; const L = [[76, 59], [76, -14], [-20, -14], [-20, 59]]; for (let i = 0; i < 3; i++) { const a = L[i], b = L[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) - (i === 1 ? 0 : 0), t = ar.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, Math.round(len / 8)); t.needsUpdate = true; this.arrows.push(t); const geo = new THREE.PlaneGeometry(4, len); geo.rotateX(-Math.PI / 2); geo.rotateY([0, Math.PI / 2, Math.PI][i]); M(geo, mat(0x4be08a, 0.95, { map: t }), (a[0] + b[0]) / 2, 0.6, (a[1] + b[1]) / 2, 21); }
   }
-  static LABELS = { gateIn: [76, 1, 54], gateOut: [-20, 1, 54], lay: [64.2, 1, 6], office: [3, 1, 46], radius: [CRANE[0] - JIB * 0.71, 1, CRANE[1] - JIB * 0.71], walk: [52, 1, 56.5], c1: [40.5, 16.25, 18.2], c2: [40.5, 16.21, 21.6], c3: [40.5, 16.21, 22.35] };
+  static LABELS = { gateIn: [76, 1, 54], gateOut: [-20, 1, 54], lay: [64.2, 1, 6], office: [3, 1, 46], radius: [CRANE[0] - JIB * 0.71, 1, CRANE[1] - JIB * 0.71], walk: [52, 1, 56.5], c1: [40.5, 16.25, 18.2], c2: [40.5, 16.21, 21.6], c3: [40.5, 16.21, 22.35],
+    mSteel: [54, 18.6, 20], mCore: [31.5, 25, 13.5], mGlass: [13.5, 5.6, 27.3], mMep: [30, 13.6, 27.2], mSite: [66, 0.5, 30], l1: [0, 0.05, 27], l2: [9, 0.05, 27], l3: [18, 0.05, 27], l4: [0, 0.05, 18], l5: [9, 0.05, 18], l6: [18, 0.05, 18] };
   project(p) { const v = new THREE.Vector3(...p).project(this.C); return { x: (v.x * 0.5 + 0.5) * this.w, y: (-v.y * 0.5 + 0.5) * this.h, ok: v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 }; }
 
   // ---------------------------------------------------------------- state
@@ -375,8 +362,8 @@ export class Jobsite {
   }
   setLog(u) { this.og.visible = u > 0.01; this.om.forEach((m) => (m.opacity = m.userData.o * u)); }
   apply(s, T) {
-    this.s = s; this.setDay(s.day); this.setSun(s.az, s.el); this.setFix(s.fix); this.setLog(s.log); const near = s.t > 3.75 && s.t < 4.75; this.clash.forEach((o) => (o.visible = near && this.clashM.opacity > 0.01)); this.wl.forEach((o) => (o.intensity = near ? o.userData.i : 0));
-    if (!this.orbit) { const C = this.C, a = this.w / this.h || 1.6, tall = Math.max(0, 1 - a), ends = Math.max(1 - smooth(clamp((s.t - 0.4) / 0.6)), smooth(clamp((s.t - 4.5) / 0.5))), inside = smooth(clamp((s.t - 3.55) / 0.4)) * (1 - smooth(clamp((s.t - 4.5) / 0.4)));
+    this.s = s; this.setDay(s.day); this.setSun(s.az, s.el); this.setFix(s.fix); this.setLog(s.log); const near = s.inside > 0.5; this.clash.forEach((o) => (o.visible = near && this.clashM.opacity > 0.01)); this.wl.forEach((o) => (o.intensity = near ? o.userData.i : 0));
+    if (!this.orbit) { const C = this.C, a = this.w / this.h || 1.6, tall = Math.max(0, 1 - a), { ends, inside } = s;
       const k = 1 + (tall ? tall * 0.55 : a < 1.5 ? (1.5 - a) * 0.25 : 0) * (1 - ends) * (1 - inside) + (a >= 1 && a < 1.5 ? (1.5 - a) * 0.25 * ends : 0);
       C.fov = s.fov * (1 + tall * (1.5 * ends + 0.42 * inside)); C.position.set(lerp(s.tgt[0], s.cam[0], k), lerp(s.tgt[1], s.cam[1], k), lerp(s.tgt[2], s.cam[2], k)); C.lookAt(...s.tgt); const { sx, sy } = this.view; if (this.w && (sx || sy)) C.setViewOffset(this.w, this.h, -sx * this.w, -sy * this.h, this.w, this.h); else C.clearViewOffset(); C.updateProjectionMatrix(); }
     this.tick(T);

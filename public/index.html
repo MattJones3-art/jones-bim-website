@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jones BIM Solutions</title>
-<meta name="claude:search" content="Website for a construction planning firm. A live 3D jobsite builds itself as the visitor scrolls, from excavation to finished building, then the page covers services, sample deliverables, process, questions and a quote form.">
-<meta name="description" content="4D construction sequencing, site logistics planning and BIM coordination for general contractors nationwide. Fixed-fee proposal within 48 hours of seeing your files.">
+<meta name="claude:search" content="Website for a construction planning firm. A live 3D jobsite builds itself on the first screen, then shows five services in turn: 4D and logistics, BIM coordination, execution plans, field layout checks and 3D models. Below are samples, process, questions and a quote form.">
+<meta name="description" content="BIM coordination, 4D and site logistics, field layout checks, BIM execution plans and 3D models for contractors nationwide. Fixed-fee proposal within 48 hours of seeing your files.">
 <link rel="canonical" href="https://jonesbimsolutions.build/">
 <meta property="og:title" content="Jones BIM Solutions | See the job built before it's built">
 <meta property="og:description" content="4D sequencing, site logistics and BIM coordination for general contractors, delivered remotely nationwide.">
@@ -21,11 +21,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Jones BIM Solutions","url":"https://jonesbimsolutions.build/","email":"jonesbimsol@gmail.com","areaServed":"US","address":{"@type":"PostalAddress","addressRegion":"LA","addressCountry":"US"},"description":"4D construction sequencing, site logistics planning and BIM coordination for general contractors."}</script>
 </head>
 <body>
-<a class="skip" href="#deliverables">Skip to services</a>
+<a class="skip" href="#services">Skip to services</a>
 <nav class="top" aria-label="Main">
   <a class="brand" href="#top"><img src="img/mark-white.png" alt="" width="37" height="35"><span><b>Jones</b> BIM Solutions</span></a>
-  <div class="links"><a href="#deliverables">What you get</a><a href="#services">Services</a><a href="#process">How it works</a><a href="#faq">Questions</a></div>
+  <div class="links" id="links"><a href="#services">Services</a><a href="#samples">Samples</a><a href="#process">How it works</a><a href="#faq">Questions</a></div>
   <a class="btn" href="#quote" data-cta="nav">Get a quote</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i><i></i></button>
 </nav>
 
 <main>
@@ -33,66 +34,92 @@
   <div class="stage" id="stage">
     <picture><source media="(max-aspect-ratio:1/1)" srcset="img/poster-tall.jpg"><img class="poster" id="poster" src="img/poster.jpg" alt="A five-story steel building going up on a city jobsite, with a yellow tower crane, boom lifts, trailers and crews" fetchpriority="high"></picture>
     <canvas id="site" aria-hidden="true"></canvas>
+    <div class="dip" id="dip"></div>
     <div class="tags" id="tags" aria-hidden="true">
-      <span data-p="gateIn" data-g="log">Gate 1, trucks in</span><span data-p="gateOut" data-g="log">Gate 2, trucks out</span><span data-p="lay" data-g="log">Steel laydown</span><span data-p="office" data-g="log">Field offices</span><span data-p="radius" data-g="log" class="y">Crane radius 151 ft</span><span data-p="walk" data-g="log" class="r">Conflict: swing over public walk</span>
-      <span data-p="c1" data-g="mep" class="r"><b>Clash 1</b> duct through girder</span><span data-p="c2" data-g="mep" class="r"><b>Clash 2</b> hot water through duct</span><span data-p="c3" data-g="mep" class="r"><b>Clash 3</b> chilled water through duct</span>
+      <span data-p="gateIn" data-g="logistics">Gate 1, trucks in</span><span data-p="gateOut" data-g="logistics">Gate 2, trucks out</span><span data-p="lay" data-g="logistics">Steel laydown</span><span data-p="office" data-g="logistics">Field offices</span><span data-p="radius" data-g="logistics" class="y">Crane radius 151 ft</span><span data-p="walk" data-g="logistics" class="r">Conflict: swing over public walk</span>
+      <span data-p="c1" data-g="coordination" class="r"><b>Clash 1</b> duct through girder</span><span data-p="c2" data-g="coordination" class="r"><b>Clash 2</b> hot water through duct</span><span data-p="c3" data-g="coordination" class="r"><b>Clash 3</b> chilled water through duct</span>
+      <span data-p="mCore" data-g="plan"><b>Concrete core</b><br>Structural engineer, LOD 350</span><span data-p="mSteel" data-g="plan"><b>Steel frame</b><br>Fabricator, LOD 400</span><span data-p="mMep" data-g="plan"><b>Duct and piping</b><br>Mechanical sub, LOD 400</span><span data-p="mGlass" data-g="plan"><b>Curtain wall</b><br>Glazing sub, LOD 350</span><span data-p="mSite" data-g="plan"><b>Site and utilities</b><br>Civil, LOD 300</span>
+      <span data-p="l1" data-g="layout" class="ok pt">A4, within 0.01 ft</span><span data-p="l2" data-g="layout" class="r pt">B4, off 0.14 ft. Hold the pour</span><span data-p="l3" data-g="layout" class="ok pt">C4, within 0.01 ft</span><span data-p="l4" data-g="layout" class="ok pt">A3, within 0.02 ft</span><span data-p="l5" data-g="layout" class="ok pt">B3, within 0.01 ft</span><span data-p="l6" data-g="layout" class="ok pt">C3, within 0.01 ft</span>
     </div>
-    <div class="hud" id="hud">
-      <div class="date"><b id="hDate">May 28, 2027</b><span id="hDay">Day 88 of 182</span></div>
-      <div class="gantt" id="gantt" aria-hidden="true"></div>
-      <button class="btn dark" id="take" type="button">Take the controls</button>
+    <p class="clock" id="clock"><b id="hDate">May 28, 2027</b> <span id="hDay">Day 88 of 182</span></p>
+    <div class="tabs" id="tabs" role="group" aria-label="Services in 3D">
+      <button type="button" class="step" id="prev" aria-label="Previous service">&larr;</button>
+      <p id="where">Tour our services</p>
+      <a href="#logistics" data-t="logistics">4D and logistics</a><a href="#coordination" data-t="coordination">BIM coordination</a><a href="#plan" data-t="plan">Execution plans</a><a href="#layout" data-t="layout">Field layout checks</a><a href="#models" data-t="models">3D models and renders</a>
+      <button type="button" class="step" id="next" aria-label="Next service">&rarr;</button>
     </div>
   </div>
 
-  <header class="ch hero"><div class="in"><div class="copy">
+  <header class="ch hero" data-scene="hero"><div class="in"><div class="copy">
     <h1>See the job built before it's built.</h1>
-    <p>We plan your sequence, site logistics and trade coordination in a 3D model, so crane picks, deliveries and clashes get solved on screen instead of in the field.</p>
-    <p class="act"><a class="btn" href="#quote" data-cta="hero">Get a fixed-fee quote</a><a class="btn line" href="#day-one" data-cta="hero-scroll">Watch it get built</a></p>
+    <p>We help contractors catch problems on a screen instead of in the field, with BIM coordination, 4D and site logistics, layout checks, execution plans and 3D models.</p>
+    <p class="act"><a class="btn" href="#quote" data-cta="hero">Get a fixed-fee quote</a><a class="btn line" href="#services" data-cta="hero-services">See our services</a></p>
   </div></div></header>
 
-  <section class="ch" id="day-one" data-name="Day one"><div class="in"><div class="copy card">
-    <h2>Rewind to day one</h2>
-    <p>Send us the drawings and the schedule. We tie every footing, column and wall in the model to an activity, so any date on the calendar shows you what the site looks like that morning.</p>
-    <p class="fine">P6, Microsoft Project or Excel. Revit, IFC, CAD or PDF.</p>
+  <section class="ch" id="logistics" data-scene="logistics" data-name="Tour: 4D and logistics"><div class="in"><div class="copy card">
+    <h2>4D and site logistics</h2>
+    <p id="p4">Gates, haul routes, laydown and crane reach on one plan. This crane can swing a load over the public sidewalk. You want to know that before the crane shows up.</p>
+    <p class="sw" id="sw4"><button type="button" data-m="logistics" aria-pressed="true">Site from above</button><button type="button" data-m="sequence" aria-pressed="false">Play the schedule</button></p>
+    <p><a class="go" href="#quote" data-svc="4D logistics pilot" data-cta="tour-4d">Quote this service</a></p>
   </div></div></section>
 
-  <section class="ch" data-name="Logistics"><div class="in"><div class="copy card">
-    <h2>Find the conflicts from above</h2>
-    <p>Gates, haul routes, laydown, trailers and crane reach, all on one plan that moves with the schedule. On this sample job the crane can swing a load over the public sidewalk. You want to know that before the crane shows up.</p>
-    <p class="fine">You get this as printed sheets too, one for each phase.</p>
-  </div></div></section>
-
-  <section class="ch" data-name="4D sequence"><div class="in"><div class="copy card">
-    <h2>Play the schedule like a movie</h2>
-    <p>Green is today's work. Watch steel chase the core, deck chase the steel and glass chase the deck. When two crews land in the same bay in the same week, you can see it.</p>
-    <p class="fine">Useful in an owner meeting, a trade kickoff or a bid interview.</p>
-  </div></div></section>
-
-  <section class="ch" data-name="Coordination"><div class="in"><div class="copy card">
-    <h2>Fix the ceiling while it's still a drawing</h2>
-    <p>Same building, fourth floor. The duct runs through a girder, and two pipes run through the duct. Keep scrolling: drop the duct 16 inches and all three clashes close.</p>
+  <section class="ch" id="coordination" data-scene="coordination" data-name="Tour: BIM coordination"><div class="in"><div class="copy card">
+    <h2>BIM coordination</h2>
+    <p>The duct runs through a girder, and two pipes run through the duct. Drop the duct 16 inches and all three clashes close, before anyone hangs a thing.</p>
     <p class="tally" id="tally"><b>3</b> open <i></i> <b>0</b> resolved</p>
+    <p class="sw"><button type="button" id="fixit">Fix the clashes</button></p>
+    <p><a class="go" href="#quote" data-svc="BIM coordination" data-cta="tour-coordination">Quote this service</a></p>
   </div></div></section>
 
-  <section class="ch last" data-name="Turnover"><div class="in"><div class="copy">
-    <h2 class="big">Now do it with your job.</h2>
-    <p>You just watched six months of construction in a few seconds. We can do the same with your drawings and your schedule.</p>
-    <p class="act"><a class="btn" href="#quote" data-cta="turnover">Get a fixed-fee quote</a><button class="btn line" type="button" id="take2">Take the controls</button></p>
+  <section class="ch" id="plan" data-scene="plan" data-name="Tour: Execution plans"><div class="in"><div class="copy card">
+    <h2>BIM execution plans</h2>
+    <p>Who models what, how detailed, and when it's due. If your contract asks for a BIM Execution Plan and nobody on the team has written one, we write it for you, ready to submit.</p>
+    <p><a class="go" href="#quote" data-svc="BIM execution plan" data-cta="tour-bep">Quote this service</a></p>
   </div></div></section>
+
+  <section class="ch" id="layout" data-scene="layout" data-name="Tour: Field layout checks"><div class="in"><div class="copy card">
+    <h2>Field layout checks</h2>
+    <p>We check anchor bolts, stub-ups and sleeves against the coordinates provided. One pier here is off by 0.14 ft, about an inch and a half. That's cheap to fix before the pour and expensive after.</p>
+    <p><a class="go" href="#quote" data-svc="Layout verification" data-cta="tour-layout">Quote this service</a></p>
+  </div></div></section>
+
+  <section class="ch" id="models" data-scene="models" data-name="Tour: 3D models and renders"><div class="in"><div class="copy card">
+    <h2>3D models and renders</h2>
+    <p>Send us 2D drawings. We build the Revit model and give you realistic views for owners, lenders and sales.</p>
+    <p class="sw" id="swS"><button type="button" data-s="dusk" aria-pressed="true">Evening</button><button type="button" data-s="day" aria-pressed="false">Midday</button></p>
+    <p><a class="go" href="#quote" data-svc="3D model and renders" data-cta="tour-models">Quote this service</a></p>
+    <p><button class="go" type="button" id="take">Fly around this jobsite yourself</button></p>
+  </div></div></section>
+
 </div>
 
-<section class="band" id="deliverables" data-name="What you get">
+<section class="band dark" id="services" data-name="Services">
   <div class="wrap">
-    <h2>What lands in your inbox</h2>
-    <p class="lead">Files your team can open without buying software. Try the sample: it's the same kind of file a client gets from us.</p>
+    <h2>What we do</h2>
+    <div class="rows">
+      <article><h3>4D and site logistics</h3><p>Your schedule tied to a 3D model, with a logistics plan for each phase. You get an interactive model, a video, printed sheets and a conflict list.</p><span><a href="#logistics">See it in 3D</a><a href="#quote" data-svc="4D logistics pilot" data-cta="row-4d">Get a quote</a></span></article>
+      <article><h3>BIM coordination</h3><p>We combine the architectural, structural and MEP models, run clash detection and constructability reviews, and keep the issue log moving until it's closed.</p><span><a href="#coordination">See it in 3D</a><a href="#quote" data-svc="BIM coordination" data-cta="row-coordination">Get a quote</a></span></article>
+      <article><h3>BIM execution plans</h3><p>A plan written for your project from the owner's requirements, ready to submit. If you want help carrying it out, we can run the coordination it describes.</p><span><a href="#plan">See it in 3D</a><a href="#quote" data-svc="BIM execution plan" data-cta="row-bep">Get a quote</a></span></article>
+      <article><h3>Field layout checks</h3><p>Layout points and as-built packages checked against the coordinates provided. It's a second set of eyes before the pour.</p><span><a href="#layout">See it in 3D</a><a href="#quote" data-svc="Layout verification" data-cta="row-layout">Get a quote</a></span></article>
+      <article><h3>3D models and renders</h3><p>A 2D CAD set turned into a clean Revit model, then into realistic exterior and interior views.</p><span><a href="#models">See it in 3D</a><a href="#quote" data-svc="3D model and renders" data-cta="row-models">Get a quote</a></span></article>
+    </div>
+    <div class="pilot"><div><h3>New to 4D? Start with one phase.</h3><p>Pick the phase that worries you most. Fixed fee, about two weeks, two rounds of revisions.</p></div><a class="btn ink" href="#quote" data-svc="4D logistics pilot" data-cta="pilot">Quote a pilot</a></div>
+    <p class="tools">We work in Revit, Navisworks, Autodesk Construction Cloud, Civil 3D, Revizto, Bluebeam and Cadence, the 4D tool we built ourselves.</p>
+  </div>
+</section>
+
+<section class="band" id="samples" data-name="Samples">
+  <div class="wrap">
+    <h2>Try a sample</h2>
+    <p class="lead">These are the kinds of files a client gets from us. They open right here, and your team won't need to buy software to use them.</p>
     <div class="deliv">
-      <a class="shot main" href="demo/harbor-point.html" target="_blank" rel="noopener" data-cta="sample-3d-viewer">
+      <a class="shot main" href="demo/harbor-point.html" data-open="viewer" data-cta="sample-3d-viewer">
         <img src="img/viewer.jpg" alt="Sample 3D viewer showing a building under construction with a crane, trucks and a timeline" loading="lazy" width="1400" height="875">
-        <span class="cap"><b>Interactive 3D model</b><span>Opens in a web browser. Scrub the schedule, orbit the site, click anything.</span><em>Open the live sample</em></span>
+        <span class="cap"><b>Interactive 3D model</b><span>Opens in a web browser. Scrub the schedule, orbit the site, click anything.</span><em>Open the 3D sample</em></span>
       </a>
-      <a class="shot" href="demo/harbor-point-logistics-plan.pdf" target="_blank" rel="noopener" data-cta="sample-logistics-pdf">
+      <a class="shot" href="demo/harbor-point-logistics-plan.pdf" data-open="sheets" data-cta="sample-logistics-pdf">
         <img src="img/sheet.jpg" alt="Sample 11 by 17 site logistics sheet with numbered equipment and a key" loading="lazy" width="1100" height="712">
-        <span class="cap"><b>Site logistics sheets</b><span>11x17, one per phase, ready for the trailer wall.</span><em>Open the sample PDF</em></span>
+        <span class="cap"><b>Site logistics sheets</b><span>11x17, one per phase, ready for the trailer wall.</span><em>Look through the sheets</em></span>
       </a>
       <div class="log">
         <h3>Conflict list</h3>
@@ -105,25 +132,6 @@
       </div>
     </div>
     <p class="fine">Samples are from a fictional project we built for demonstration.</p>
-  </div>
-</section>
-
-<section class="band dark" id="services" data-name="Services">
-  <div class="wrap">
-    <div class="pilot">
-      <div><h2>Start with a 4D logistics pilot</h2>
-      <p>Pick the phase that worries you most. We plan it in 4D before it's built in the field.</p>
-      <a class="btn ink" href="#quote" data-svc="4D logistics pilot" data-cta="pilot">Quote a pilot</a></div>
-      <dl><div><dt>One phase</dt><dd>of your job, on your schedule</dd></div><div><dt>About 2 weeks</dt><dd>from drawings in hand to delivery</dd></div><div><dt>2 rounds</dt><dd>of revisions included</dd></div><div><dt>Fixed fee</dt><dd>agreed before we start</dd></div></dl>
-    </div>
-    <h3 class="more">What else we do</h3>
-    <div class="rows">
-      <article><h4>BIM coordination</h4><p>We combine the architectural, structural and MEP models, run clash detection and constructability reviews, and keep the issue log moving until it's closed. You get grouped, prioritized issues instead of 4,000 raw hits.</p><a href="#quote" data-svc="BIM coordination" data-cta="coordination">Ask about coordination</a></article>
-      <article><h4>BIM execution plans</h4><p>Your spec calls for a BIM Execution Plan and nobody on the team has written one. We write it for your project, from the owner's requirements, ready to submit.</p><a href="#quote" data-svc="BIM execution plan" data-cta="bep">Ask about a BEP</a></article>
-      <article><h4>Field layout verification</h4><p>We check layout points and as-built packages against the coordinates provided: anchor bolts, stub-ups, sleeves and utilities. It's a second set of eyes before the pour.</p><a href="#quote" data-svc="Layout verification" data-cta="layout">Ask about layout checks</a></article>
-      <article><h4>2D to 3D models and renders</h4><p>We turn a 2D CAD set into a clean Revit model, then into realistic exterior and interior views for owners, lenders and sales.</p><a href="#quote" data-svc="3D model and renders" data-cta="modeling">Ask about modeling</a></article>
-    </div>
-    <p class="tools">We work in Revit, Navisworks, Autodesk Construction Cloud, Civil 3D, Revizto, Bluebeam and Cadence, the 4D tool we built ourselves.</p>
   </div>
 </section>
 
@@ -172,13 +180,14 @@
       <p class="lead">It takes about a minute. You'll hear back within one business day, with a fixed-fee proposal within 48 hours of us seeing your files.</p>
       <p>Prefer email?<br><a class="mail" href="mailto:jonesbimsol@gmail.com" data-cta="email">jonesbimsol@gmail.com</a></p>
     </div>
-    <form id="qf" novalidate>
+    <form id="qf" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="quote"><input type="hidden" name="services" id="sv">
       <fieldset><legend>What do you need?</legend><div class="chips" id="svcs"></div></fieldset>
       <div class="r2"><label>Name<input id="nm" name="name" autocomplete="name" required></label><label>Company<input id="co" name="company" autocomplete="organization" required></label></div>
       <div class="r2"><label>Email<input id="em" name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label></div>
-      <div class="r2"><label>Project type<select id="pt" name="type"><option>Commercial</option><option>Industrial or data center</option><option>Healthcare or lab</option><option>Education</option><option>Multifamily</option><option>Custom residential</option><option>Other</option></select></label><label>When do you need it?<select id="st" name="timing"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 to 2 months</option><option>Just pricing for a bid</option></select></label></div>
-      <label>Tell us about the project (optional)<textarea id="ms" name="message" rows="4" placeholder="Size, location, start date, a link to the drawings, what's keeping you up at night"></textarea></label>
-      <input class="hp" name="website" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="r2"><label>Project type<select id="pt" name="project_type"><option>Commercial</option><option>Industrial or data center</option><option>Healthcare or lab</option><option>Education</option><option>Multifamily</option><option>Custom residential</option><option>Other</option></select></label><label>When do you need it?<select id="st" name="timing"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 to 2 months</option><option>Just pricing for a bid</option></select></label></div>
+      <label>Tell us about the project (optional)<textarea id="ms" name="notes" rows="4" placeholder="Size, location, start date, a link to the drawings, what's keeping you up at night"></textarea></label>
+      <input class="hp" name="bot-field" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="err" id="err" role="alert"></p>
       <button class="btn" id="send" type="submit">Request my quote</button>
     </form>
@@ -189,12 +198,12 @@
 
 <footer>
   <div class="wrap"><img src="img/logo-white.png" alt="Jones BIM Solutions" width="110" height="107" loading="lazy">
-  <p>4D sequencing, site logistics and BIM coordination for general contractors. Remote, nationwide, based in Louisiana.<br>The jobsite on this page is a fictional sample project.</p>
+  <p>BIM coordination, 4D and logistics, layout checks and 3D models for contractors. Remote, nationwide, based in Louisiana.<br>The jobsite on this page is a fictional sample project.</p>
   <p><a href="mailto:jonesbimsol@gmail.com" data-cta="email-footer">jonesbimsol@gmail.com</a><br><a href="privacy.html">Privacy</a><br>&copy; 2026 Jones BIM Solutions</p></div>
 </footer>
 
 <div class="ctl" id="ctl" role="dialog" aria-label="Jobsite controls" hidden>
-  <div class="ctop"><p>Drag to look around. Pinch or scroll to zoom.</p><button class="btn dark" type="button" id="cX">Close</button></div>
+  <div class="ctop"><button class="btn dark" type="button" id="cX">&larr; Back to website</button><p>Drag to look around. Pinch or scroll to zoom.</p></div>
   <div class="cbar">
     <button class="btn" type="button" id="cPlay">Play</button>
     <label class="g"><span id="cDate"></span><input type="range" id="cDay" min="0" max="182" step="0.1"></label>
@@ -202,6 +211,7 @@
     <label class="ck"><input type="checkbox" id="cLog"> Logistics</label>
   </div>
 </div>
+<div class="over" id="over" role="dialog" aria-modal="true" aria-label="Sample" hidden><div class="obar"><button class="btn" type="button" id="oX">&larr; Back to website</button><p id="oT"></p></div><div class="obody" id="oB"></div></div>
 <script src="config.js"></script>
 <script type="module" src="app/main.js"></script>
 </body>
