@@ -24,6 +24,11 @@ export const POSES = {
   layout: [{ ...O, day: 27.8, cam: [-15, 15, 49], tgt: [13, -1.5, 17], fov: 38, az: 150, el: 44 }, { ...O, day: 27.8, cam: [-10, 13, 50], tgt: [13, -1.5, 17], fov: 38, az: 150, el: 44 }],
   models: [{ ...O, day: 182, cam: [92, 18, 80], tgt: [27, 9, 13], fov: 36, az: 172, el: -2.2, fix: 1, ends: 1 }, { ...O, day: 182, cam: [84, 9, 70], tgt: [26, 9.5, 14], fov: 38, az: 172, el: -2.2, fix: 1, ends: 1 }],
 };
+// Phone framing: the scene sits in a shallow band above the text, so subjects are centred and closer.
+export const PHONE = {
+  coordination: POSES.coordination.map((p) => ({ ...p, fov: 47 })),
+  layout: [{ ...POSES.layout[0], cam: [-9, 17, 47], tgt: [16, -2, 20], fov: 34 }, { ...POSES.layout[1], cam: [-4, 15, 48], tgt: [16, -2, 20], fov: 34 }],
+};
 export function mix(a, b, u) { const o = {}; for (const k in a) o[k] = Array.isArray(a[k]) ? a[k].map((v, i) => lerp(v, b[k][i], u)) : lerp(a[k], b[k], u); return o; }
 
 export class Jobsite {
