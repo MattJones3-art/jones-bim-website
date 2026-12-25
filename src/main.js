@@ -16,7 +16,7 @@ const dateOf = (d) => fmt.format(START + Math.round(d) * 864e5), dayOf = (d) => 
 
 // ---- service tabs: which stop is on screen, and jumping straight to one
 // Phones get their own layout (see the end of style.css): the scene is pinned under the menu and the text scrolls below it.
-const handset = matchMedia('(max-width:700px)'), NAV = 64, BAR = 52;
+const handset = matchMedia('(max-width:700px)'), NAV = 64, BAR = 48;
 const stops = [...document.querySelectorAll('.ch')], tabs = [...document.querySelectorAll('.tabs a')], stage = $('stage'), still = matchMedia('(prefers-reduced-motion:reduce)').matches; let stop = -1;
 function where() { const top = stage.offsetHeight + NAV, line = handset.matches ? top + (innerHeight - top) * 0.45 : innerHeight * 0.55; let c = 0; stops.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) c = i; }); return c; }
 function mark() { const c = where(); if (c === stop) return; stop = c; const id = stops[c].dataset.scene; tabs.forEach((a) => { const on = a.dataset.t === id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }); $('where').textContent = c ? c + ' of ' + tabs.length : 'Services'; $('prev').disabled = c === 0; $('next').disabled = c === stops.length - 1; }
