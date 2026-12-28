@@ -8,6 +8,7 @@
   "dependencies": {
     "esbuild": "^0.28.2",
     "posthog-js": "^1.467.13",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "three-180": "npm:three@0.180.0"
   }
 }

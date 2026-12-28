@@ -6,6 +6,7 @@ export function quoteForm(track) {
   SV.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.onclick = () => { picked.has(s) ? picked.delete(s) : picked.add(s); draw(); begin(); }; box.append(b); }); draw();
   const begin = () => { if (!started) { started = true; track('quote_started'); } };
   document.addEventListener('click', (e) => { const a = e.target.closest?.('[data-svc]'); if (a) { picked.add(a.dataset.svc); draw(); } });
+  if (new URLSearchParams(location.search).get('job') === 'home') $('pt').value = 'Custom residential'; // came from /homes/
   form.addEventListener('input', begin);
   form.addEventListener('submit', async (e) => {
     e.preventDefault(); const bad = (id, m) => { $('err').textContent = m; $(id).focus(); };
