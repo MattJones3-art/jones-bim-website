@@ -2,7 +2,7 @@
 .hero{padding:84px var(--g) 20px;background:var(--ink);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px}
 .hero h1{font-weight:880;font-size:clamp(31px,3.6vw,60px);line-height:.95;letter-spacing:-.05em;word-spacing:.08em;text-wrap:balance;flex:0 1 auto}.hero p{max-width:27em;font-size:18px;line-height:1.35;color:#d3d9df;flex:0 1 auto}
 .play{display:grid;background:var(--ink);grid-template:"pic" auto "panel" auto "ctl" auto/minmax(0,1fr)}
-.play .pic{grid-area:pic;position:relative;overflow:hidden;background:#8ea3b8;cursor:pointer;height:calc(100svh - 430px);min-height:230px;max-height:118vw}.play .pic video,.play .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.play .pic video{object-position:var(--at,50% 50%)}.play .pic canvas{pointer-events:none}
+.play .pic{grid-area:pic;position:relative;overflow:hidden;background:#8ea3b8;cursor:pointer;height:calc(100svh - 456px);min-height:204px;max-height:118vw}.play .pic video,.play .pic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.play .pic video{object-position:var(--at,50% 50%)}.play .pic canvas{pointer-events:none}
 .cap{position:absolute;left:0;bottom:0;max-width:92%;padding:9px 14px 9px var(--g);background:var(--ink);color:#fff;font-size:17px;line-height:1.25;font-weight:680;transition:background .2s,color .2s;pointer-events:none}.cap:empty{display:none}.cap.bad{background:#c4210f}.cap.ok{background:#12713a}
 .panel{grid-area:panel;background:#fff;color:var(--ink)}
 .ctl{grid-area:ctl;display:flex;align-items:center;gap:14px;padding:6px var(--g);background:var(--ink)}.ctl button{min-width:74px;min-height:44px;border:0;border-radius:4px;background:#fff;color:var(--ink);font:700 16px/1 Archivo,Arial,sans-serif;cursor:pointer}.ctl button:hover{background:#e2e6ea}
@@ -11,6 +11,9 @@
 .trk input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:#fff;border:0}.trk input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0}
 #marks{position:absolute;inset:0 10px;pointer-events:none}#marks i{position:absolute;top:5px;width:4px;height:12px;margin-left:-2px;border-radius:1px;background:#fff}#marks .bad{background:#ff5a45}#marks .ok{background:#3fcf7a}
 .ctl span{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;color:#c8cfd6}
-@media(max-width:760px){.hero{padding:76px var(--g) 14px}.hero p,.hero .btn{display:none}.ctl{padding:4px var(--g)}.ctl span{display:none}.cap{font-size:15.5px;max-width:100%;letter-spacing:-.01em}}
+@media(max-width:760px){.hero{padding:76px var(--g) 14px}.hero p,.hero .btn{display:none}.ctl{flex-wrap:wrap;gap:0;padding:0 var(--g) 6px}.ctl span{display:none}.trk{order:-1;flex:0 0 100%;height:30px}.trk input{height:30px}#marks i{top:1px;height:8px}.cap{font-size:15.5px;max-width:100%;letter-spacing:-.01em}}
 @media(min-width:761px){.play{grid-template:"panel pic" minmax(360px,calc(100svh - 64px - 56px - var(--hero,88px))) "ctl ctl" auto/minmax(430px,42%) minmax(0,1fr)}.play .pic{height:auto;max-height:none}.cap{padding:12px 20px;font-size:22px}.panel{overflow:hidden}}
 @media(max-height:520px) and (min-width:761px){.hero p{display:none}}
+/* keep the bar clear of the "Powered by Netlify" badge, bottom right */
+@media(min-width:761px){.ctl{padding-right:max(var(--g),230px)}}
+@media(max-width:380px){.hero h1{font-size:28px}}

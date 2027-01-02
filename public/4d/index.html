@@ -24,9 +24,12 @@
 <a class="skip" href="#quote">Skip to the quote form</a>
 <header class="head solid" id="head">
   <a class="home" href="/" data-cta="4d-home"><img src="../shared/mark-white.png" alt="" width="37" height="35">Jones BIM Solutions</a>
-  <a class="lk" href="#top" aria-current="page">4D and logistics</a>
-  <a class="lk" href="../bim-coordination/" data-cta="4d-to-bim">BIM coordination</a>
+  <nav class="lks" id="lks" aria-label="Services"><a class="lk hm" href="/" data-cta="4d-home-menu">Home</a>
+    <a class="lk" href="#top" aria-current="page">4D and logistics</a>
+    <a class="lk" href="../bim-coordination/" data-cta="4d-to-bim">BIM coordination</a>
+  </nav>
   <a class="btn" href="#quote" data-cta="4d-quote-header">Get a quote</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="lks" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
 <main id="top">
 <section class="hero" data-name="4D hero">
@@ -95,6 +98,7 @@
 <div class="over" id="over" role="dialog" aria-modal="true" aria-label="Sample" hidden><div class="obar"><button class="btn" type="button" id="oX">&larr; Back to page</button><p id="oT"></p></div><div class="obody" id="oB"></div></div>
 <script src="../config.js"></script><script type="module" src="../shared/track/services.js"></script>
 <script>window.PAGE = { pick: '4D logistics pilot' };</script>
-<script src="page.js"></script><script src="../shared/player.js"></script><script src="../shared/form.js"></script>
+<script src="page.js"></script><script src="../shared/menu.js" defer></script>
+<script src="../shared/player.js"></script><script src="../shared/form.js"></script>
 </body>
 </html>

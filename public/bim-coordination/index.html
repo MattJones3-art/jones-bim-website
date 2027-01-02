@@ -21,9 +21,12 @@
 <a class="skip" href="#quote">Skip to the quote form</a>
 <header class="head solid" id="head">
   <a class="home" href="/" data-cta="bim-home"><img src="../shared/mark-white.png" alt="" width="37" height="35">Jones BIM Solutions</a>
-  <a class="lk" href="../4d/" data-cta="bim-to-4d">4D and logistics</a>
-  <a class="lk" href="#top" aria-current="page">BIM coordination</a>
+  <nav class="lks" id="lks" aria-label="Services"><a class="lk hm" href="/" data-cta="bim-home-menu">Home</a>
+    <a class="lk" href="../4d/" data-cta="bim-to-4d">4D and logistics</a>
+    <a class="lk" href="#top" aria-current="page">BIM coordination</a>
+  </nav>
   <a class="btn" href="#quote" data-cta="bim-quote-header">Get a quote</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="lks" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
 <main id="top">
 <section class="hero" data-name="BIM intro">
@@ -101,6 +104,7 @@
 </footer>
 <script src="../config.js"></script><script type="module" src="../shared/track/services.js"></script>
 <script>window.PAGE = { pick: 'BIM coordination' };</script>
-<script src="page.js"></script><script src="../shared/player.js"></script><script src="../shared/form.js"></script>
+<script src="page.js"></script><script src="../shared/menu.js" defer></script>
+<script src="../shared/player.js"></script><script src="../shared/form.js"></script>
 </body>
 </html>

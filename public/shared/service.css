@@ -55,8 +55,11 @@ footer{padding:46px var(--g) 90px;font-size:16px;color:#c0c7cf;display:grid;gap:
 .obody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch}.obody iframe{display:block;width:100%;height:100%;border:0;background:#fff}.obody img{width:min(1400px,100%);height:auto;margin:0 auto 14px}
 @media(min-width:700px){.r2{grid-template-columns:1fr 1fr}.list li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 @media(min-width:900px){.big{font-size:clamp(92px,10vw,200px)}.say p{font-size:24px}.split{grid-template-columns:1fr 1fr}.split>div{padding:80px var(--g)}.split .pic{min-height:min(46vw,720px)}.split.flip .pic{order:2}.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center}}
-@media(max-width:760px){.head .lk{display:none}.head{gap:12px}}
+.head .lks{display:flex;gap:26px}.head .hm,.head .burger{display:none}
+@media(max-width:940px){.head{gap:12px}.head .burger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:10px;margin-right:-10px;border:0;background:none;cursor:pointer}.burger i{height:3px;border-radius:1px;background:#fff}
+.head .lks{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;padding:4px var(--g) 14px;background:var(--ink)}.head .lks.open{display:flex}.head .lk{display:flex;min-height:52px;font-size:20px;border-bottom:1px solid #3b434d}}
+@media(max-width:480px){.head{padding-inline:16px;gap:8px}.head .home{font-size:15px;gap:8px;letter-spacing:-.01em}.head .home img{width:29px}.head .btn{padding:0 12px;font-size:15px}}
 @media(max-width:480px){.chips{gap:7px}.chips button{padding:0 10px;font-size:15.5px;letter-spacing:-.01em}.card{padding:20px 18px}}
-@media(max-width:380px){.head .home{font-size:15px}.head .btn{padding:0 14px}}
+@media(max-width:380px){.head .home{font-size:14px}.head .home img{width:25px}.head .btn{padding:0 10px}}
 @media(max-height:520px){.big{font-size:23vh}.say{bottom:60px}.say p{font-size:16px}.say .btn{min-height:44px;margin-top:10px;font-size:16px}.now{bottom:10px;height:30px}}
 @media(prefers-reduced-motion:reduce){.big i,.on .big i{transform:none;transition:none}}
