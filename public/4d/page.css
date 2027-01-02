@@ -1,0 +1,11 @@
+/* the running schedule, in the colors a P6 or OPC user knows: blue done, green to go, red in trouble */
+.panel{display:flex;flex-direction:column;--n:112px;--d:0px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px var(--g) 7px;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;transition:background .25s,color .25s}.top b{font-weight:850}.top em{font-style:normal}.late .top{background:#c4210f;color:#fff}.good .top{background:#12713a;color:#fff}
+.gt{position:relative;padding:0 14px 8px var(--g);flex:1;display:flex;flex-direction:column}.d{display:none}
+.hd,.row{display:grid;grid-template-columns:var(--n) minmax(0,1fr);align-items:center;width:100%;text-align:left}
+.hd{height:21px;font-size:13px;font-weight:600;color:#56606b}.hd .tl{height:100%}.hd .tl i{position:absolute;top:1px;font-style:normal}
+.row{flex:1 1 23px;min-height:23px;padding:0;border:0;border-top:1px solid #e1e5e9;background:none;color:var(--ink);font:580 13px/1.1 Archivo,Arial,sans-serif;cursor:pointer}.row span:first-child{letter-spacing:-.01em;white-space:nowrap}.row:hover{background:#f1f3f5}.row.act{font-weight:800}.row.bad{background:#fbd9d4;color:#8f1408}.row.why{background:#fdeae7}.row.ok{background:#d5f0de;color:#0c5429}
+.tl{position:relative;height:100%}.bar{position:absolute;top:50%;height:11px;margin-top:-5.5px;background:#58b368;overflow:hidden}.bar b{display:block;height:100%;background:#2b62c4}.bad .bar{background:#e01e10}
+#dd{position:absolute;top:20px;bottom:8px;width:2px;margin-left:-1px;background:#14181d;left:calc(var(--g) + var(--n) + var(--d) + (100% - var(--g) - 14px - var(--n) - var(--d))*var(--dd,0));pointer-events:none}
+@media(min-width:761px){.play .pic{--at:82% 50%}.panel{--n:156px;--d:60px;}.panel,.gt{--g:max(2vw,20px)}.d{display:block;font-weight:500;font-size:15px;font-variant-numeric:tabular-nums}.hd,.row{grid-template-columns:var(--n) var(--d) minmax(0,1fr)}.row{font-size:16px}.hd{height:28px;font-size:14px}.hd .d{font-size:14px}#dd{top:28px}.top{font-size:20px;padding:16px var(--g) 12px}.bar{height:16px;margin-top:-8px}}
+@media(min-width:761px) and (max-width:1150px){.panel{--d:0px;--n:148px}.d{display:none}.hd,.row{grid-template-columns:var(--n) minmax(0,1fr)}.row{font-size:15px}}

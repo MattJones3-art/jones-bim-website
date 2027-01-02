@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4D Scheduling and Site Logistics | Jones BIM Solutions</title>
+<link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<meta property="og:title" content="See your schedule get built.">
+<meta property="og:description" content="We tie your P6 or OPC schedule to a 3D model and run it, so problems show up before the field finds them.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonesbimsolutions.build/4d/">
+<meta property="og:image" content="https://jonesbimsolutions.build/4d/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14181d">
+<meta name="claude:search" content="Service page for 4D construction scheduling. A short film plays by itself: a building goes up in step with a running schedule, two problems turn red on both the schedule and the building, then get fixed and the finish date recovers. Below are samples, what to send, the process and a quote form.">
+<meta name="description" content="4D sequencing, crane and laydown planning for contractors. We tie your schedule to a 3D model so you see the problems before the field does. Fixed-fee proposal within 48 hours of seeing your files.">
+<link rel="canonical" href="https://jonesbimsolutions.build/4d/">
+<link rel="preload" href="../shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/service.css">
+<link rel="stylesheet" href="../shared/player.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#quote">Skip to the quote form</a>
+<header class="head solid" id="head">
+  <a class="home" href="/" data-cta="4d-home"><img src="../shared/mark-white.png" alt="" width="37" height="35">Jones BIM Solutions</a>
+  <a class="lk" href="#top" aria-current="page">4D and logistics</a>
+  <a class="lk" href="../bim-coordination/" data-cta="4d-to-bim">BIM coordination</a>
+  <a class="btn" href="#quote" data-cta="4d-quote-header">Get a quote</a>
+</header>
+<main id="top">
+<section class="hero" data-name="4D hero">
+  <h1>See your schedule get built.</h1>
+  <p>We tie your P6 or OPC schedule to a 3D model of the job and run it. Problems show up here first.</p>
+</section>
+<section class="play" id="play" data-name="4D player" aria-label="A building goes up in step with its schedule">
+  <div class="pic"><video id="vid" muted playsinline loop preload="auto" aria-label="A four-story office goes from empty lot to finished building"></video><canvas id="ov" aria-hidden="true"></canvas><p class="cap" id="cap"></p></div>
+  <div class="panel" id="panel"></div>
+  <div class="ctl"><button type="button" id="pp">Pause</button><div class="trk"><div id="marks"></div><input type="range" id="seek" min="0" max="36" step="0.05" value="0" aria-label="Move through the job"></div><span id="clock"></span></div>
+</section>
+
+<section class="band yel" data-name="What 4D is"><h2>That's 4D.</h2><p class="lead">Your schedule and a 3D model of your building, running together. Move a date and the building changes. Put the crane in the wrong spot and it shows.</p></section>
+
+<section data-name="What you get" aria-label="What you get">
+  <div class="split red"><div class="pic"><img src="img/steel.webp" alt="Steel frame going up with the crane working beside it" loading="lazy"></div><div><h3>A video of your job, start to finish</h3><p>Every activity on your schedule, played in order. Show it in the bid interview, the owner meeting or the trailer.</p></div></div>
+  <div class="split flip blu"><div class="pic sheet"><img src="img/sheet.jpg" alt="Sample logistics sheet showing crane reach and laydown areas" loading="lazy"></div><div><h3>Logistics sheets, phase by phase</h3><p>Where the crane sits, what it can reach and where material waits. Ready to print and hang up.</p><a class="btn" href="../demo/sheet-1.jpg" data-open="sheets" data-title="Sample logistics sheets, fictional project" data-src="../demo/sheet-1.jpg,../demo/sheet-2.jpg,../demo/sheet-3.jpg,../demo/sheet-4.jpg,../demo/sheet-5.jpg,../demo/sheet-6.jpg" data-cta="4d-sample-sheets">See sample sheets</a></div></div>
+  <div class="split wht"><div class="pic"><img src="img/viewer.jpg" alt="Sample interactive 3D model of a building under construction" loading="lazy"></div><div><h3>A 3D model you can spin around</h3><p>Opens in a web browser. Nothing to install, so your super and your owner can both use it.</p><a class="btn" href="../demo/harbor-point.html" data-open="page" data-title="Sample 3D model, fictional project" data-cta="4d-sample-model">Open a sample model</a></div></div>
+</section>
+
+<section class="band ink" data-name="Conflict list"><h2>And a list of what we caught.</h2>
+  <p class="lead">Each problem, when it would hit and what fixes it. From the job you just watched:</p>
+  <ul class="list">
+    <li><b>Steel stacked past the crane's reach</b><span>Costs a week in May. Move the stack 39 feet toward the building.</span></li>
+    <li><b>Rooftop units land after the crane leaves</b><span>Costs two weeks in October. Set them three weeks sooner, while the crane is still there.</span></li>
+  </ul>
+</section>
+
+<section class="band wht" data-name="How it goes"><h2>Send what you have.</h2>
+  <p class="lead">Drawings or a model, a schedule and a site plan. Half-finished is fine.</p>
+  <ol class="list">
+    <li><b>Send your files</b><span>PDFs, Revit or CAD. Schedules from P6, Microsoft Project or Excel.</span></li>
+    <li><b>Talk for 15 minutes</b><span>We settle what you need to see and who needs to see it.</span></li>
+    <li><b>Get a fixed fee within 48 hours</b><span>One number, in writing, from the time we have your files.</span></li>
+    <li><b>Have it in about two weeks</b><span>Two rounds of revisions are included.</span></li>
+  </ol>
+</section>
+
+<section class="band quote" id="quote" data-name="Quote form">
+  <div class="bg"><picture><source media="(max-width:760px)" srcset="img/last-p.webp"><img src="img/last-l.webp" alt="" loading="lazy"></picture></div>
+  <div class="two">
+    <div><h2>Let's run your job.</h2><p class="lead">You'll hear back within one business day.</p></div>
+    <div class="card">
+    <form id="qf" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="quote"><input type="hidden" name="services" id="sv">
+      <div class="r2"><label>Name<input id="nm" name="name" autocomplete="name" required></label><label>Company<input id="co" name="company" autocomplete="organization" required></label></div>
+      <div class="r2"><label>Email<input id="em" name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label></div>
+      <fieldset><legend>What do you need?</legend><div class="chips" id="svcs"></div></fieldset>
+      <details><summary>Add project details (optional)</summary><div>
+        <div class="r2"><label>Project type<select id="pt" name="project_type"><option>Not specified</option><option>Commercial</option><option>Industrial or data center</option><option>Healthcare or lab</option><option>Education</option><option>Multifamily</option><option>Custom residential</option><option>Other</option></select></label><label>When do you need it?<select id="st" name="timing"><option>Not specified</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 to 2 months</option><option>Just pricing for a bid</option></select></label></div>
+        <label>About the project<textarea id="ms" name="notes" rows="3" placeholder="Size, location, start date, a link to the drawings"></textarea></label></div></details>
+      <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="send" type="submit">Get my fixed-fee quote</button>
+      <p class="fine">Or write to <a href="mailto:jonesbimsol@gmail.com" data-cta="4d-email">jonesbimsol@gmail.com</a></p>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"><h3 id="dh"></h3><p id="dp"></p><pre id="dt" hidden></pre><p id="da" hidden><a class="btn" id="dm" href="#">Open in email</a><button class="btn line" type="button" id="dc">Copy the details</button></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <nav aria-label="More"><a href="/" data-cta="4d-home-footer">Home page</a><a href="../bim-coordination/" data-cta="4d-to-bim-footer">BIM coordination</a><a href="/privacy.html">Privacy</a></nav>
+  <p>The building on this page is fictional. We designed and modeled it to show how a 4D sequence reads, and the schedule is simplified.</p><p>&copy; 2027 Jones BIM Solutions. Remote, nationwide, based in Louisiana.</p>
+</footer>
+<div class="over" id="over" role="dialog" aria-modal="true" aria-label="Sample" hidden><div class="obar"><button class="btn" type="button" id="oX">&larr; Back to page</button><p id="oT"></p></div><div class="obody" id="oB"></div></div>
+<script src="../config.js"></script><script type="module" src="../shared/track/services.js"></script>
+<script>window.PAGE = { pick: '4D logistics pilot' };</script>
+<script src="page.js"></script><script src="../shared/player.js"></script><script src="../shared/form.js"></script>
+</body>
+</html>

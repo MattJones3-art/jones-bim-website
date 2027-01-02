@@ -8,3 +8,11 @@
   for = "/app/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/4d/*.mp4"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/bim-coordination/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

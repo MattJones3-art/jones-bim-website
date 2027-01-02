@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIM Coordination and Clash Detection | Jones BIM Solutions</title>
+<link rel="icon" href="/img/icon-192.png"><link rel="apple-touch-icon" href="/img/icon-192.png">
+<meta property="og:title" content="We find the clash before your crew does.">
+<meta property="og:description" content="BIM coordination and clash detection for contractors. Fixed-fee proposal within 48 hours of seeing your files.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonesbimsolutions.build/bim-coordination/">
+<meta property="og:image" content="https://jonesbimsolutions.build/bim-coordination/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14181d">
+<meta name="description" content="BIM coordination and clash detection for contractors. We combine every trade's model, find where they collide and work the list until it's closed. Fixed-fee proposal within 48 hours of seeing your files.">
+<link rel="canonical" href="https://jonesbimsolutions.build/bim-coordination/">
+<link rel="preload" href="../shared/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/service.css"><link rel="stylesheet" href="../shared/player.css"><link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#quote">Skip to the quote form</a>
+<header class="head solid" id="head">
+  <a class="home" href="/" data-cta="bim-home"><img src="../shared/mark-white.png" alt="" width="37" height="35">Jones BIM Solutions</a>
+  <a class="lk" href="../4d/" data-cta="bim-to-4d">4D and logistics</a>
+  <a class="lk" href="#top" aria-current="page">BIM coordination</a>
+  <a class="btn" href="#quote" data-cta="bim-quote-header">Get a quote</a>
+</header>
+<main id="top">
+<section class="hero" data-name="BIM intro">
+  <h1>We find the clash before your crew does.</h1>
+  <p>BIM coordination, shown on one office ceiling.</p>
+</section>
+<section class="play" id="play" data-name="BIM film" aria-label="A 26 second video with a live clash list: a ceiling opens, one duct hits three things, it drops 18 inches and everything clears">
+  <div class="pic"><video id="vid" muted playsinline loop preload="auto" aria-hidden="true"></video><canvas id="ov" aria-hidden="true"></canvas><p class="cap" id="cap"></p></div>
+  <div class="panel" id="panel">
+    <div class="top"><b>Clash list</b><span id="tot"></span></div>
+    <ol id="rows">
+      <li><button type="button" data-go="7"><span>Duct hits <b>cable tray</b></span><em></em></button></li>
+      <li><button type="button" data-go="8.4"><span>Duct hits <b>steel girder</b></span><em></em></button></li>
+      <li><button type="button" data-go="10.2"><span>Duct hits <b>chilled water</b></span><em></em></button></li>
+    </ol>
+    <button type="button" class="fix" id="fix" data-go="12.8"><span>Fix: lower the duct</span><b id="inch">0 in</b><i></i></button>
+  </div>
+  <div class="ctl"><button type="button" id="pp">Pause</button><div class="trk"><div id="marks"></div><input type="range" id="seek" min="0" max="26" step="0.01" value="0" aria-label="Move through the video"></div><span id="clock"></span></div>
+</section>
+
+<section class="band yel" data-name="What coordination is"><h2>That was BIM coordination.</h2><p class="lead">We put every trade's model in one place, find where they run into each other, and work the list until it's closed. The argument happens on a screen instead of on a lift.</p></section>
+
+<section class="band wht" data-name="Sample clash report"><h2>Here's the report.</h2>
+  <p class="lead">A picture, what's hitting what, and a fix we'd propose. These three are from the ceiling in the video.</p>
+  <div class="rep" id="rep">
+    <div class="pick" role="group" aria-label="Pick a clash"><button type="button" data-k="girder" aria-pressed="true">1. Steel girder</button><button type="button" data-k="tray" aria-pressed="false">2. Cable tray</button><button type="button" data-k="pipe" aria-pressed="false">3. Chilled water</button></div>
+    <div class="cmp" id="cmp"><img id="ib" src="img/girder_b.webp" width="1200" height="900" alt="The same duct lowered, passing under the girder"><img id="ia" src="img/girder_a.webp" width="1200" height="900" alt="Duct running through a steel girder, outlined in red"><i></i><b class="l">Found</b><b class="r">Fixed</b><input type="range" id="rg" min="0" max="100" value="62" aria-label="Slide between found and fixed"></div>
+    <dl><div><dt>What's hitting</dt><dd id="r1">Supply duct through a W24 girder</dd></div><div><dt>How bad</dt><dd id="r2">15 inches of overlap. You can't cut the girder.</dd></div><div><dt>Proposed fix</dt><dd id="r3">Drop the duct 18 inches</dd></div><div><dt>After</dt><dd id="r4">Clears the steel by about 3 inches</dd></div></dl>
+  </div>
+</section>
+
+<section data-name="What you get" aria-label="What else you get">
+  <div class="split red"><div class="pic"><img src="img/open.webp" alt="Open ceiling with duct, pipe, cable tray and steel all visible above an office" loading="lazy"></div><div><h3>Every trade in one model</h3><p>Architecture, structure, mechanical, electrical, plumbing and fire protection, lined up and checked against each other. If a trade only has 2D, we model it.</p></div></div>
+  <div class="split flip blu"><div class="pic"><img src="img/pipe_b.webp" alt="Duct passing cleanly under two chilled water pipes" loading="lazy"></div><div><h3>A list that gets to zero</h3><p>Every clash gets a number, an owner and a status. We bring it to the coordination meeting, and we rerun the check when a trade updates its model.</p></div></div>
+</section>
+
+<section class="band ink" data-name="Experience"><h2>We've been in that meeting.</h2><p class="lead">Our background includes more than $30 million of lab, MEP and fire protection coordination, on site with the people hanging the work. So we flag what matters in the field and skip the noise.</p></section>
+
+<section class="band wht" data-name="How it goes"><h2>Send what you have.</h2>
+  <p class="lead">Models if you have them, drawings if you don't.</p>
+  <ol class="list">
+    <li><b>Send your files</b><span>Revit, IFC, CAD or PDFs. A shared link is fine.</span></li>
+    <li><b>Talk for 15 minutes</b><span>We settle which floors, which trades and when steel or duct gets released.</span></li>
+    <li><b>Get a fixed fee within 48 hours</b><span>One number, in writing, from the time we have your files.</span></li>
+    <li><b>Work the list with us</b><span>You get the first clash report, then updates until it's closed. Design decisions stay with your engineers.</span></li>
+  </ol>
+</section>
+
+<section class="band quote" id="quote" data-name="Quote form">
+  <div class="bg"><picture><source media="(max-width:760px)" srcset="img/last-p.webp"><img src="img/last-l.webp" alt="" loading="lazy"></picture></div>
+  <div class="two">
+    <div><h2>Let's open your ceiling.</h2><p class="lead">You'll hear back within one business day.</p></div>
+    <div class="card">
+    <form id="qf" name="quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+      <input type="hidden" name="form-name" value="quote"><input type="hidden" name="services" id="sv">
+      <div class="r2"><label>Name<input id="nm" name="name" autocomplete="name" required></label><label>Company<input id="co" name="company" autocomplete="organization" required></label></div>
+      <div class="r2"><label>Email<input id="em" name="email" type="email" autocomplete="email" required></label><label>Phone (optional)<input id="ph" name="phone" type="tel" autocomplete="tel"></label></div>
+      <fieldset><legend>What do you need?</legend><div class="chips" id="svcs"></div></fieldset>
+      <details><summary>Add project details (optional)</summary><div>
+        <div class="r2"><label>Project type<select id="pt" name="project_type"><option>Not specified</option><option>Commercial</option><option>Industrial or data center</option><option>Healthcare or lab</option><option>Education</option><option>Multifamily</option><option>Custom residential</option><option>Other</option></select></label><label>When do you need it?<select id="st" name="timing"><option>Not specified</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 to 2 months</option><option>Just pricing for a bid</option></select></label></div>
+        <label>About the project<textarea id="ms" name="notes" rows="3" placeholder="Size, location, start date, a link to the drawings"></textarea></label></div></details>
+      <input class="hp" name="bot-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" id="send" type="submit">Get my fixed-fee quote</button>
+      <p class="fine">Or write to <a href="mailto:jonesbimsol@gmail.com" data-cta="bim-email">jonesbimsol@gmail.com</a></p>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1"><h3 id="dh"></h3><p id="dp"></p><pre id="dt" hidden></pre><p id="da" hidden><a class="btn" id="dm" href="#">Open in email</a><button class="btn line" type="button" id="dc">Copy the details</button></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <nav aria-label="More"><a href="/" data-cta="bim-home-footer">Home page</a><a href="../4d/" data-cta="bim-to-4d-footer">4D and logistics</a><a href="/privacy.html">Privacy</a></nav>
+  <p>The office on this page is fictional. We designed and modeled it to show how coordination works.</p><p>&copy; 2027 Jones BIM Solutions. Remote, nationwide, based in Louisiana.</p>
+</footer>
+<script src="../config.js"></script><script type="module" src="../shared/track/services.js"></script>
+<script>window.PAGE = { pick: 'BIM coordination' };</script>
+<script src="page.js"></script><script src="../shared/player.js"></script><script src="../shared/form.js"></script>
+</body>
+</html>
